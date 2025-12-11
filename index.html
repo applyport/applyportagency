@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApplyPort</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #1C4532;
+            --primary-light: #38A169;
+            --bg-dark: #020617;
+            --card: #FFFFFF;
+            --text: #1A202C;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at top, #234E52 0%, #0F172A 50%, #020617 100%);
+            min-height: 100vh;
+            padding: 22px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 9999;
+        }
+
+        .lang-selector select {
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E0;
+            background: #FFF;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* Main Card */
+        .container {
+            width: 100%;
+            max-width: 560px;
+            background: var(--card);
+            padding: 38px 32px;
+            border-radius: 22px;
+            border-top: 7px solid var(--primary);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Logo Box */
+        .logo-box {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px auto;
+            background: #1C4532;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+        }
+
+        .logo-box img {
+            width: 110px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #4A5568;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        /* Pills */
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .pill-row span {
+            font-size: 0.78rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #F0FFF4;
+            border: 1px solid rgba(56,161,105,0.4);
+            color: #22543D;
+            white-space: nowrap;
+        }
+
+        /* Telegram Button */
+        .telegram-btn {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #0088CC, #005f8a);
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 6px;
+            box-shadow: 0 8px 24px rgba(0,136,204,0.4);
+        }
+
+        .telegram-note {
+            font-size: 0.85rem;
+            color: #2B6CB0;
+            margin-bottom: 24px;
+        }
+
+        /* Form */
+        .form-group {
+            text-align: right;
+            margin-bottom: 16px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 0.96rem;
+        }
+
+        textarea { height: 80px; }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 999px;
+            border: none;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            font-size: 0.78rem;
+            color: #718096;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Selector -->
+    <div class="lang-selector">
+        <select onchange="changeLang(this.value)">
+            <option value="fa">🇮🇷 فارسی</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="ar">🇸🇦 العربية</option>
+        </select>
+    </div>
+
+    <div class="container">
+
+        <div class="logo-box">
+            <img src="logo.png" alt="ApplyPort Logo">
+        </div>
+
+        <h1 id="title">ApplyPort – همکاری ایجنت‌ها و مشاوره تحصیلی</h1>
+
+        <p class="subtitle" id="subtitle">
+            برای دریافت شهریه، کمیسیون و جزئیات پذیرش دانشگاه‌های خصوصی ترکیه اطلاعات خود را وارد کنید.
+        </p>
+
+        <div class="pill-row">
+            <span id="pill1">شهریه و کمیسیون به‌روز</span>
+            <span id="pill2">دانشگاه‌های خصوصی ترکیه</span>
+            <span id="pill3">پشتیبانی ویژه ایجنت‌ها</span>
+        </div>
+
+        <a class="telegram-btn" href="https://t.me/ApplyPortbot" target="_blank" id="botbtn">
+            🚀 ورود به ربات ApplyPortBot
+        </a>
+
+        <p class="telegram-note" id="botnote">
+            برای دانستن شهریه و کمیسیون، از ربات تلگرام ApplyPortBot استفاده کنید.
+        </p>
+
+        <form action="https://formspree.io/f/mblnpokp" method="POST">
+
+            <div class="form-group">
+                <label id="labelname">نام و نام خانوادگی</label>
+                <input type="text" name="fullname" required>
+            </div>
+
+            <div class="form-group">
+                <label id="labelphone">شماره تماس (واتس‌اپ)</label>
+                <input type="tel" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label id="labelemail">ایمیل</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label id="labelmsg">نوع درخواست</label>
+                <textarea name="message"></textarea>
+            </div>
+
+            <button type="submit" id="btnsend">ارسال درخواست</button>
+        </form>
+
+        <p class="footer-note" id="footernote">
+            اطلاعات شما محرمانه است و فقط برای مشاوره استفاده می‌شود.
+        </p>
+
+    </div>
+
+<script>
+const langData = {
+    fa: {
+        title: "ApplyPort – همکاری ایجنت‌ها و مشاوره تحصیلی",
+        subtitle: "برای دریافت شهریه، کمیسیون و جزئیات پذیرش دانشگاه‌های خصوصی ترکیه اطلاعات خود را وارد کنید.",
+        pill1: "شهریه و کمیسیون به‌روز",
+        pill2: "دانشگاه‌های خصوصی ترکیه",
+        pill3: "پشتیبانی ویژه ایجنت‌ها",
+        botbtn: "🚀 ورود به ربات ApplyPortBot",
+        botnote: "برای دانستن شهریه و کمیسیون، از ربات تلگرام ApplyPortBot استفاده کنید.",
+        labelname: "نام و نام خانوادگی",
+        labelphone: "شماره تماس (واتس‌اپ)",
+        labelemail: "ایمیل",
+        labelmsg: "نوع درخواست",
+        btnsend: "ارسال درخواست",
+        footernote: "اطلاعات شما محرمانه است و فقط برای مشاوره استفاده می‌شود."
+    },
+    en: {
+        title: "ApplyPort – Agent Partnership & Study Consultation",
+        subtitle: "Enter your details to receive tuition fees, commission rates, and admission support for private universities in Turkey.",
+        pill1: "Updated Tuition & Commission",
+        pill2: "Private Universities of Turkey",
+        pill3: "Special Agent Support",
+        botbtn: "🚀 Open ApplyPortBot",
+        botnote: "Use the Telegram bot to check tuition and commissions.",
+        labelname: "Full Name",
+        labelphone: "Phone (WhatsApp)",
+        labelemail: "Email",
+        labelmsg: "Your Request",
+        btnsend: "Send Request",
+        footernote: "Your information is confidential and only used for consultation."
+    },
+    tr: {
+        title: "ApplyPort – Acenta İş Birliği ve Eğitim Danışmanlığı",
+        subtitle: "Türkiye’deki özel üniversitelerin ücretleri, komisyonları ve kabul bilgileri için formu doldurun.",
+        pill1: "Güncel Ücret ve Komisyon",
+        pill2: "Türkiye Özel Üniversiteleri",
+        pill3: "Acentalar için Destek",
+        botbtn: "🚀 ApplyPortBot’a Gir",
+        botnote: "Ücret ve komisyon bilgileri için Telegram botunu kullanın.",
+        labelname: "Ad ve Soyad",
+        labelphone: "Telefon (WhatsApp)",
+        labelemail: "Email",
+        labelmsg: "Talebiniz",
+        btnsend: "Gönder",
+        footernote: "Bilgileriniz gizlidir ve sadece danışmanlık için kullanılır."
+    },
+    ar: {
+        title: "ApplyPort – شراكة الوكلاء والاستشارات التعليمية",
+        subtitle: "أدخل معلوماتك للحصول على الرسوم الدراسية والعمولات وإرشادات القبول في الجامعات الخاصة بتركيا.",
+        pill1: "الرسوم والعمولات المحدثة",
+        pill2: "الجامعات الخاصة في تركيا",
+        pill3: "دعم خاص للوكلاء",
+        botbtn: "🚀 فتح ApplyPortBot",
+        botnote: "استخدم بوت تلغرام لمعرفة الرسوم والعمولات.",
+        labelname: "الاسم الكامل",
+        labelphone: "رقم الهاتف (واتساب)",
+        labelemail: "البريد الإلكتروني",
+        labelmsg: "نوع الطلب",
+        btnsend: "إرسال الطلب",
+        footernote: "معلوماتك سرية وتستخدم فقط لغرض الاستشارة."
+    }
+};
+
+function changeLang(lang) {
+    const data = langData[lang];
+
+    document.getElementById("title").innerText = data.title;
+    document.getElementById("subtitle").innerText = data.subtitle;
+    document.getElementById("pill1").innerText = data.pill1;
+    document.getElementById("pill2").innerText = data.pill2;
+    document.getElementById("pill3").innerText = data.pill3;
+    document.getElementById("botbtn").innerText = data.botbtn;
+    document.getElementById("botnote").innerText = data.botnote;
+    document.getElementById("labelname").innerText = data.labelname;
+    document.getElementById("labelphone").innerText = data.labelphone;
+    document.getElementById("labelemail").innerText = data.labelemail;
+    document.getElementById("labelmsg").innerText = data.labelmsg;
+    document.getElementById("btnsend").innerText = data.btnsend;
+    document.getElementById("footernote").innerText = data.footernote;
+
+    document.body.dir = (lang === "ar" ? "rtl" : lang === "fa" ? "rtl" : "ltr");
+}
+</script>
+
+</body>
+</html>
